@@ -1,4 +1,4 @@
-# Making AR models Faster with Flows
+# Making AR models faster with Flows
 
 In [Large Flow Language Models](https://arxiv.org/abs/2610.28559), we showed that a continuous flow model can draft multiple tokens in parallel and verify those drafts autoregressively within the same model. LAFA 7B reached **2.54× the throughput of an autoregressive baseline at same average accuracy** across IFEval, GSM8K, and HumanEval, measured on one H100 at batch size one.
 
