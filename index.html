@@ -26,7 +26,7 @@
 <p><picture><source media="(max-width: 600px)" srcset="assets/lafa-throughput-concurrency-mobile.png"><img src="assets/lafa-throughput-concurrency.png" alt="LAFA and DFlash2 throughput in tokens per second on GSM8K, MATH500, and HumanEval at concurrency 1, 2, 4, and 8. The six panels compare greedy and sampled decoding. LAFA has higher throughput in all 24 comparisons." /></picture></p>
 <p><em>Each point is mean output throughput across four repetitions per model. Throughput is measured per GPU across all concurrent requests, including prefill time.</em></p>
 <p>Acceptance length is substantially higher in <strong>all 24 comparisons</strong>. On greedy GSM8K at concurrency eight, it rises from <strong>6.15 to 9.57 tokens per verification step</strong>. Longer accepted blocks reduce the number of verification rounds needed to generate a response. LAFA is faster on every dataset at every tested concurrency. The relative gains generally narrow as concurrency rises.</p>
-<p>Why 1-step flow models (without flow map distillation) have such huge gains is still an open question for us. But the space is super exciting with many possibilities - flow map distillation to improve the acceptance further, curating a data mixture for training thinking mode drafters and creating sampling aware drafters. Language is going to flow in the future!</p>
+<p>Why one-step flow models (even without flow map distillation) already have such huge gains is still an open question for us. But the space is super exciting with many possibilities - flow map distillation to improve the acceptance further, curating a data mixture for training thinking mode drafters and creating sampling aware drafters. Language is going to flow in the future!</p>
 
     </article>
   </main>
