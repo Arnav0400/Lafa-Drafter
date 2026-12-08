@@ -156,30 +156,6 @@ hr {
   border-top: 1px solid #e6e6e6;
 }
 
-.footnote-ref {
-  font-size: 0.72em;
-  line-height: 0;
-}
-
-.footnote-ref a {
-  text-decoration: none;
-}
-
-.footnotes {
-  color: #606060;
-  font-size: 0.85rem;
-  line-height: 1.65;
-}
-
-.footnotes ol {
-  padding-left: 1.4em;
-}
-
-.footnote-item,
-.footnote-ref {
-  scroll-margin-top: 24px;
-}
-
 @media (max-width: 540px) {
   main {
     width: calc(100% - 36px);

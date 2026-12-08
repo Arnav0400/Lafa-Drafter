@@ -6,7 +6,6 @@ from urllib.parse import unquote, urlparse
 import re
 
 from markdown_it import MarkdownIt
-from mdit_py_plugins.footnote import footnote_plugin
 
 
 ROOT = Path(__file__).resolve().parent
@@ -15,11 +14,7 @@ URL = "https://arnav0400.github.io/Lafa-Drafter/"
 
 def main():
     markdown = (ROOT / "article.md").read_text(encoding="utf-8")
-    renderer = (
-        MarkdownIt("commonmark", {"html": False})
-        .enable("table")
-        .use(footnote_plugin)
-    )
+    renderer = MarkdownIt("commonmark", {"html": False}).enable("table")
     tokens = renderer.parse(markdown)
     headings = [
         tokens[index + 1].content
