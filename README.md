@@ -1,6 +1,6 @@
 # LAFA Drafter blog
 
-A simple static article for <https://arnav0400.github.io/Lafa-Drafter/>.
+A simple static article for <https://lafa-gh.github.io/>.
 
 The article lives in `article.md`. To rebuild after editing:
 
