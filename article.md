@@ -14,4 +14,8 @@ We evaluate the complete test splits on one H200 GPU per server, using BF16 and 
 
 Acceptance length is substantially higher in **all 24 comparisons**. On greedy GSM8K at concurrency eight, it rises from **6.15 to 9.57 tokens per verification step**. Longer accepted blocks reduce the number of verification rounds needed to generate a response. LAFA is faster on every dataset at every tested concurrency. The relative gains generally narrow as concurrency rises.
 
+![LAFA B16 and DFlash2 B8 acceptance length by dataset at eight concurrent requests. Greedy and sampled panels show higher acceptance length for LAFA on GSM8K, MATH500, and HumanEval.](assets/lafa-acceptance-datasets.png)
+
+*Measured at eight concurrent requests. Acceptance length is output tokens per verification step, pooled across requests and four repetitions per model.*
+
 Why one-step flow models (even without flow map distillation) already have such huge gains is still an open question for us. But the space is super exciting with many possibilities - flow map distillation to improve the acceptance further, curating a data mixture for training thinking mode drafters and creating sampling aware drafters. Language is going to flow in the future!

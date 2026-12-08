@@ -38,18 +38,20 @@ def main():
                 raise ValueError(f"Missing local article image: {src}")
 
     body = renderer.render(markdown)
-    mobile_chart = ROOT / "assets/lafa-throughput-concurrency-mobile.png"
-    if mobile_chart.is_file():
-        body = re.sub(
-            r'<img src="assets/lafa-throughput-concurrency\.png"[^>]*>',
-            lambda match: (
-                '<picture><source media="(max-width: 600px)" '
-                'srcset="assets/lafa-throughput-concurrency-mobile.png">'
-                + match.group(0)
-                + "</picture>"
-            ),
-            body,
-        )
+    for chart in ("lafa-throughput-concurrency", "lafa-acceptance-datasets"):
+        desktop_src = f"assets/{chart}.png"
+        mobile_src = f"assets/{chart}-mobile.png"
+        if (ROOT / mobile_src).is_file():
+            body = re.sub(
+                rf'<img src="{re.escape(desktop_src)}"[^>]*>',
+                lambda match, src=mobile_src: (
+                    '<picture><source media="(max-width: 600px)" '
+                    f'srcset="{src}">'
+                    + match.group(0)
+                    + "</picture>"
+                ),
+                body,
+            )
     first_paragraph = next(
         (
             tokens[index + 1].content
